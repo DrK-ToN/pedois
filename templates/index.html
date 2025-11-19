@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Aluno | Python/Flask</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex items-start justify-center p-4 sm:p-8">
+        <div class="w-full max-w-lg bg-white p-6 sm:p-8 rounded-xl shadow-2xl transition duration-300 mt-10">
+
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-6 text-center border-b pb-2">
+                Cadastro de Aluno (Flask)
+            </h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            {% set color_class = 'bg-green-100 border-green-500 text-green-700' if category == 'success' else
+            'bg-red-100 border-red-500 text-red-700' %}
+            <div class="p-4 mb-6 rounded-lg border-l-4 {{ color_class }}" role="alert">
+                <p class="font-bold">{{ 'Sucesso!' if category == 'success' else 'Erro!' }}</p>
+                <p>{{ message }}</p>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('cadastro_aluno') }}" novalidate>
+
+                <div class="mb-4">
+                    <label for="nome_completo" class="block text-sm font-medium text-gray-700 mb-1">
+                        Nome Completo <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="nome_completo" name="nome_completo" required
+                        value="{{ data.get('nome_completo', '') }}"
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out {% if 'nome_completo' in errors %}border-red-500{% else %}border-gray-300{% endif %}">
+                    {% if 'nome_completo' in errors %}
+                    <p class="mt-1 text-xs text-red-500">{{ errors.nome_completo }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="usuario_acesso" class="block text-sm font-medium text-gray-700 mb-1">
+                        Usuário de Acesso <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="usuario_acesso" name="usuario_acesso" required
+                        value="{{ data.get('usuario_acesso', '') }}"
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out {% if 'usuario_acesso' in errors %}border-red-500{% else %}border-gray-300{% endif %}">
+                    {% if 'usuario_acesso' in errors %}
+                    <p class="mt-1 text-xs text-red-500">{{ errors.usuario_acesso }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="senha_hash" class="block text-sm font-medium text-gray-700 mb-1">
+                        Senha <span class="text-red-500">*</span>
+                    </label>
+                    <input type="password" id="senha_hash" name="senha_hash" required
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out {% if 'senha_hash' in errors %}border-red-500{% else %}border-gray-300{% endif %}">
+                    {% if 'senha_hash' in errors %}
+                    <p class="mt-1 text-xs text-red-500">{{ errors.senha_hash }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mb-4">
+                    <label for="email_aluno" class="block text-sm font-medium text-gray-700 mb-1">
+                        E-mail do Aluno <span class="text-red-500">*</span>
+                    </label>
+                    <input type="email" id="email_aluno" name="email_aluno" required
+                        value="{{ data.get('email_aluno', '') }}"
+                        class="w-full px-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out {% if 'email_aluno' in errors %}border-red-500{% else %}border-gray-300{% endif %}">
+                    {% if 'email_aluno' in errors %}
+                    <p class="mt-1 text-xs text-red-500">{{ errors.email_aluno }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mb-6">
+                    <label for="observacao" class="block text-sm font-medium text-gray-700 mb-1">
+                        Observação (Opcional)
+                    </label>
+                    <textarea id="observacao" name="observacao" rows="3"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out resize-none">{{ data.get('observacao', '') }}</textarea>
+                </div>
+
+                <button type="submit" id="submit-button"
+                    class="w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-lg shadow-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform hover:scale-[1.01] transition duration-200">
+                    Cadastrar Aluno
+                </button>
+
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
